@@ -1,0 +1,83 @@
+% simplekv.sty — Simple key-value storage (minimal)
+% v0.1 (2026-01-30) ryanturne
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{simplekv}[2026/01/30 v0.1 Simple key-value storage]
+
+% Require expl3 for robust token and property list handling
+\RequirePackage{expl3}
+\ExplSyntaxOn
+
+% Global property to hold key -> value mapping
+\prop_new:N \g_skv_prop
+
+% Public: \skvset{key=value, key2=value2, ...}
+% - Comma separated list (commas are separators; values must not contain unprotected commas)
+% - The first '=' in each item separates key and value
+\NewDocumentCommand{\skvset}{m}
+  {
+    \clist_map_inline:nn { #1 } { \__skv_set_pair:n { ##1 } }
+  }
+
+% Internal helper: set one key=value pair
+\cs_new_protected:Nn \__skv_set_pair:n
+  {
+    % Trim spaces around the item
+    \tl_set:Nx \l_tmpa_tl { \tl_trim_spaces:n { #1 } }
+    % If there's an '=' use it, otherwise store empty value
+    \tl_if_in:VnTF \l_tmpa_tl { = }
+      {
+        \__skv_split_and_store:V \l_tmpa_tl
+      }
+      {
+        % no '=', treat as key with empty value
+        \prop_gput:NVn \g_skv_prop \l_tmpa_tl { }
+      }
+  }
+
+% Helper to split on '=' and store
+\cs_new_protected:Nn \__skv_split_and_store:n
+  {
+    \seq_set_split:Nnn \l_tmpa_seq { = } { #1 }
+    \seq_pop_left:NN \l_tmpa_seq \l_tmpb_tl
+    % Rejoin remaining items with '=' in case value contained '='
+    \tl_set:Nx \l_tmpc_tl { \seq_use:Nn \l_tmpa_seq { = } }
+    \prop_gput:NVV \g_skv_prop \l_tmpb_tl \l_tmpc_tl
+  }
+\cs_generate_variant:Nn \__skv_split_and_store:n { V }
+
+% Public: \skvget{key}{\macro}
+% Retrieves value for key; if key not present, sets \macro to empty.
+% The second argument must be a control sequence (macro) to receive the value.
+\NewDocumentCommand{\skvget}{mm}
+  {
+    \prop_if_in:NnTF \g_skv_prop { #1 }
+      {
+        \prop_get:NnN \g_skv_prop { #1 } #2
+      }
+      {
+        \tl_set:Nn #2 { }
+      }
+  }
+
+% Public: \skvclear — clear all stored key/value pairs
+\NewDocumentCommand{\skvclear}{} { \prop_gclear:N \g_skv_prop }
+
+% Public: \skvshow{key} — typeset the value (useful in text)
+\NewDocumentCommand{\skvshow}{m}
+  {
+    \prop_if_in:NnTF \g_skv_prop { #1 }
+      { \prop_get:NnN \g_skv_prop { #1 } \l_tmpa_tl \tl_use:N \l_tmpa_tl }
+      { }
+  }
+
+% Public: \skvlist — typeset all key=value pairs (one per line)
+\NewDocumentCommand{\skvlist}{}{
+  \prop_map_inline:Nn \g_skv_prop
+    {
+      ##1 ~=~ ##2 \par
+    }
+}
+
+\ExplSyntaxOff
+
+% End of simplekv.sty

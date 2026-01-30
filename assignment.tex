@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{spreadtab}
+\usepackage{numprint}
+\usepackage{xstring}
+%%% REMOVED: \usepackage{LATEX2e}  — no such package exists; "LaTeX2e" is the
+%%%   format itself, not a loadable package.  This line caused a fatal
+%%%   "File not found" error.
+\usepackage{simplekv}
+\begin{document}
+\thispagestyle{empty}
+
+\vspace*{0.5in}
+
+\begin{center}
+\Huge{{\bf IE332 Assignment \# 1}}
+\end{center}
+
+\vspace{0.3in}
+
+
+\noindent We certify that our submitted work does not violate any of the academic misconduct rules indicated or referenced to in the course syllabus, and that it is solely our own work. This also includes the appropriate handling of AI/LLM-based tools and uploading of any videos, as per the course syllabus. By listing our names we acknowledge that any such misconduct will result in appropriate consequences. Moreover, we have {\bf read and understood the assignment instructions} and agree that the below individual evaluation is an accurate distribution of effort.
+
+\vspace{0.2in}
+
+\noindent {\em ``As a Boilermaker pursuing academic excellence, we pledge to be honest and true in all that we do. Accountable together - we are Purdue.''}
+
+\vspace{0.3in}
+
+\noindent Complete the table as explained in the grading instructions, noting any contribution values of 0 will be highlighted in {\color{red}red} as will the case of total student effort on a question not equaling the base grade for that question. ALL individual efforts must be $\geq$ the minimum contribution threshold, or zero. Recall that the best overall result is designed to occur when each student contributes equally to every problem. This table and the calculations below ONLY show possible maximum grade, and students are encouraged to carefully evaluate the details explained in the PDF file on Brightspace for how actual grades are determined (failure to understand how this works will not be an acceptable excuse for change of grade/effort requests).
+
+\vspace{0.1in}
+
+\newcommand\numStudents{5}
+\newcommand{\QuestionBonus}{1.15} % max % per question
+\newcommand{\TotalBonus}{1.15}   % max % for whole assignment
+
+%%% FIX: Added second \fi to close the nested \FPifzero / \FPifneg conditionals.
+%%% FIX: Replaced deprecated \bf with \bfseries.
+\renewcommand\STprintnum[1]{\FPifzero{#1}\color{red}#1\else\FPifneg{#1}\color{red}\StrGobbleLeft{#1}{1}\else\bfseries#1\fi\fi}
+
+
+\begin{table}[h!]
+\centering
+{\small
+\begin{spreadtab}{{tabular}{l|>{\columncolor[gray]{0.9}}llll|lcl}}
+@        & @Q1a & @Q1b & @Q1c & @Q1ciiQ2Q3 & @Sum &  &  \\
+\hline
+\rowcolor{yellow!30} @Base Grade & 30 & 30 & 22 & 18 & sum(b2:e2)tag(total) & & \\
+\rowcolor{green!20} @Expected Contribution & round(b2/\numStudents,1) & round(c2/\numStudents,1) & round(d2/\numStudents,1) & round(e2/\numStudents,1) & sum(b3:e3) &  & \\
+\rowcolor{orange!20} @Minimum Contribution threshold & 3 & 3 & 3 & 2 & sum(b4:e4) &  & \\
+@\multicolumn{5}{c}{} \\
+\hline
+@Student Full Name (No PUIDs) & @\multicolumn{4}{c}{} & @Sum & @Weighted Sum & @Max Grade \\
+\hline
+@ Last, First & 9 & 3 & 4.6 & 3.6 & :={b7+c7+d7+e7} & :={round(min(b7,b3*\QuestionBonus)+min(c7,c3*\QuestionBonus)+min(d7,d3*\QuestionBonus)+min(e7,e3*\QuestionBonus),1)} & :={round(b2*min(\QuestionBonus,b7/b3)+c2*min(\QuestionBonus,c7/c3)+d2*min(\QuestionBonus,d7/d3)+e2*min(\QuestionBonus,e7/e3),1)} \\
+@ B & 6 & 6 & 4.4 & 3.6 & :={b8+c8+d8+e8} & :={round(min(b8,b3*\QuestionBonus)+min(c8,c3*\QuestionBonus)+min(d8,d3*\QuestionBonus)+min(e8,e3*\QuestionBonus),1)} & :={round(b2*min(\QuestionBonus,b8/b3)+c2*min(\QuestionBonus,c8/c3)+d2*min(\QuestionBonus,d8/d3)+e2*min(\QuestionBonus,e8/e3),1)} \\
+@ C & 4 & 7 & 4.2 & 3 & :={b9+c9+d9+e9} & :={round(min(b9,b3*\QuestionBonus)+min(c9,c3*\QuestionBonus)+min(d9,d3*\QuestionBonus)+min(e9,e3*\QuestionBonus),1)} & :={round(b2*min(\QuestionBonus,b9/b3)+c2*min(\QuestionBonus,c9/c3)+d2*min(\QuestionBonus,d9/d3)+e2*min(\QuestionBonus,e9/e3),1)} \\
+@ D & 4 & 7 & 4.4 & 3 & :={b10+c10+d10+e10} & :={round(min(b10,b3*\QuestionBonus)+min(c10,c3*\QuestionBonus)+min(d10,d3*\QuestionBonus)+min(e10,e3*\QuestionBonus),1)} & :={round(b2*min(\QuestionBonus,b10/b3)+c2*min(\QuestionBonus,c10/c3)+d2*min(\QuestionBonus,d10/d3)+e2*min(\QuestionBonus,e10/e3),1)} \\
+@ E & 7 & 7 & 4.4 & 4.8 & :={b11+c11+d11+e11} & :={round(min(b11,b3*\QuestionBonus)+min(c11,c3*\QuestionBonus)+min(d11,d3*\QuestionBonus)+min(e11,e3*\QuestionBonus),1)} & :={round(b2*min(\QuestionBonus,b11/b3)+c2*min(\QuestionBonus,c11/c3)+d2*min(\QuestionBonus,d11/d3)+e2*min(\QuestionBonus,e11/e3),1)} \\
+\hline
+\rowcolor{orange!20} @ Non-Zero Efforts & (ifeq(b7,0,0,1)+ifeq(b8,0,0,1)+ifeq(b9,0,0,1)+ifeq(b10,0,0,1)+ifeq(b11,0,0,1)) & (ifeq(c7,0,0,1)+ifeq(c8,0,0,1)+ifeq(c9,0,0,1)+ifeq(c10,0,0,1)+ifeq(c11,0,0,1)) & (ifeq(d7,0,0,1)+ifeq(d8,0,0,1)+ifeq(d9,0,0,1)+ifeq(d10,0,0,1)+ifeq(d11,0,0,1)) & (ifeq(e7,0,0,1)+ifeq(e8,0,0,1)+ifeq(e9,0,0,1)+ifeq(e10,0,0,1)+ifeq(e11,0,0,1)) & & & \\
+\hline
+@ & ifeq(sum(b7:b11),b2,b2,-sum(b7:b11)) & ifeq(sum(c7:c11),c2,c2,-(sum(c7:c11))) & ifeq(sum(d7:d11),d2,d2,-(sum(d7:d11))) & ifeq(sum(e7:e11),e2,e2,-(sum(e7:e11))) & @\multicolumn{2}{c}{{\color{red}$\leftarrow$ must = base grade!}} & \\
+\hline
+\end{spreadtab}}
+\caption{{\footnotesize Sum column $\equiv$ sum of total effort for each student. Weighted Sum $\equiv$ sum of effort considering the 15\% cap on extra credit you can earn if you do more than the expected contribution on a question. Max Grade $\equiv$ the maximum possible grade (if you get 100\% on every question). The actual score will be calculated as outlined in the grading description.}}
+\end{table}
+
+\vspace{0.2in}
+\noindent Date: \today
+
+%\newpage % uncomment this when cutting/pasting into your submission
+\setcounter{page}{1}
+
+\end{document}
